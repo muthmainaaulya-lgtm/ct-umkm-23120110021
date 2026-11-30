@@ -20,7 +20,7 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 | Jenis UMKM | `Katering rumahan (nasi kotak)` |
 | Kelompok kasus | `Kalkulator harga/estimasi` |
 | Masalah utama (bank kasus) | `Hitung bahan baku manual untuk tiap jumlah porsi` |
-| Masalah utama (kalimatku) | `Pemilik katering rumahan rugi waktu dan berisiko salah belanja (bahan kurang atau lebih) karena setiap ada pesanan nasi kotak ia menghitung kebutuhan bahan satu per satu dengan kalkulator, terutama saat ada beberapa pesanan berdekatan dan porsi harus ditambah cadangan.` |
+| Masalah utama (kalimatku) | `Pemilik katering rumahan mengalami kesulitan dalam menghitung kebutuhan bahan baku untuk setiap pesanan nasi kotak karena perhitungan masih dilakukan secara manual menggunakan kalkulator. Jumlah bahan dihitung berdasarkan jumlah porsi, tetapi belum seluruhnya memiliki takaran standar. Selain itu, perhitungan bahan untuk beberapa pesanan masih dilakukan secara terpisah sehingga berisiko menyebabkan kekurangan atau kelebihan bahan saat belanja.` |
 | Tantangan Bonus | `Daftar belanja gabungan otomatis dari beberapa pesanan sekaligus` |
 
 ## 3. Data lapangan: rencana dan realisasi
@@ -31,9 +31,9 @@ Jalur yang saya pilih: `Narasumber`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `Pemilik usaha katering nasi kotak` | `UMKM sejenis kasus saya: orang yang menghitung bahan dan menerima pesanan` | `Tatap muka, PTS−4` | `Selesai, lihat docs/01` |
-| N2 | `Pembelanja bahan baku katering` | `Orang yang memakai hitungan bahan untuk belanja` | `Tatap muka, PTS−4` | `Selesai, lihat docs/01` |
-| N3 | `Pelanggan katering (pemesan nasi kotak)` | `Pemesan yang memakai hasil dan harga katering` | `Tatap muka, PTS−4` | `Selesai, lihat docs/01` |
+| N1 | `Pemilik usaha katering nasi kotak` | `UMKM sejenis kasus saya: orang yang menghitung bahan dan menerima pesanan` | `Chat WhatsApp, PTS−4` | `Selesai, lihat docs/01` |
+| N2 | `Pembelanja bahan baku katering` | `Orang yang memakai hitungan bahan untuk belanja` | `Chat WhatsApp, PTS−4` | `Selesai, lihat docs/01` |
+| N3 | `Pelanggan katering (pemesan nasi kotak)` | `Pemesan yang memakai hasil dan harga katering` | `Chat WhatsApp, PTS−4` | `Selesai, lihat docs/01` |
 
 ## 4. Tautan
 

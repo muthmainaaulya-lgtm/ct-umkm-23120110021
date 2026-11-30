@@ -139,102 +139,115 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+`A (narasumber)`
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+`Data diperoleh melalui wawancara berbasis chat WhatsApp dengan tiga narasumber, yaitu pemilik usaha katering, pembelanja bahan, dan pelanggan. Wawancara dilaksanakan pada 25 November 2026. Ketiga narasumber telah memberikan izin tertulis melalui chat untuk menggunakan informasi wawancara sebagai bahan pengerjaan tugas perkuliahan. Identitas narasumber disamarkan dan informasi pribadi tidak dicantumkan dalam repository publik.`
 
-### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
+### 5.3 A Narasumber (hapus bagian ini kalau memakai Jalur B)
 
 #### N1
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | `Pemilik Usaha` |
+| Hubungan dengan kasus | `Pemilik usaha katering rumahan yang menjalankan usaha nasi kotak.` |
+| Cara dan lama | `chat, satu hari` |
+| Izin | `ya (tertulis di chat)` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `Berapa lama usaha berjalan dan produk apa yang dijual?` | `Tujuh tahun; menjual nasi kotak.` |
+| 2 | `Berapa banyak pesanan dalam seminggu dan rata-rata porsinya?` | `Paling banyak enam pesanan per minggu, rata-rata 50 porsi per pesanan.` |
+| 3 | `Dari mana pesanan masuk dan di mana dicatat?` | `Melalui WhatsApp dan pelanggan datang langsung; dicatat di handphone.` |
+| 4 | `Data apa yang dicatat dan kapan batas pemesanan?` | `Nama, tanggal antar, dan jumlah porsi. Batas pemesanan H-1 dan minimal lima porsi.` |
+| 5 | `Bagaimana menghitung bahan dan menyesuaikan jumlahnya?` | `Menggunakan kalkulator. Jika porsi menjadi dua kali lipat, bumbu juga menjadi dua kali lipat. Untuk 20 porsi, beras biasanya empat liter dan masih tersisa sedikit.` |
+| 6 | `Apakah produksi diberi porsi cadangan?` | `Dilebihkan sekitar dua sampai lima porsi.` |
+| 7 | `Bahan atau harga apa yang menjadi perhatian?` | `Takaran bahan belum seluruhnya dihitung dengan standar tetap. Harga telur, minyak, dan sayuran dapat berubah.` |
+| 8 | `Bagaimana belanja dilakukan dan apakah pernah kekurangan bahan?` | `Pesanan yang berdekatan waktunya biasanya digabung belanjanya. Berbelanja kepada tukang sayur langganan. Pada awal usaha pernah kekurangan bahan sehingga harus membeli lagi.` |
+| 9 | `Apa hal yang paling merepotkan atau merugikan?` | `Permintaan potongan harga per porsi dari pelanggan.` |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung N1: 
+
+> “Dilebihin 2–5 porsi.”
+
+> “Kalau deketan beda sehari biasanya digabung.”
+
+Kutipan pertama berkaitan dengan porsi cadangan, sedangkan kutipan kedua menjelaskan kebiasaan menggabungkan belanja untuk pesanan yang waktunya berdekatan. 
 
 #### N2
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | `Pembelanja Bahan` |
+| Hubungan dengan kasus | `Pembelanja bahan yang terlibat dalam pembelian kebutuhan produksi katering.` |
+| Cara dan lama | `chat, satu hari` |
+| Izin | `ya (tertulis di chat)` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `Siapa yang menentukan jumlah bahan dan menu apa yang biasa dibuat?` | `Pemilik katering menentukan jumlah bahan. Contoh menu: ayam goreng, capcay, tahu/tempe goreng, dan sambal.` |
+| 2 | `Bahan apa yang sering salah dihitung atau kurang?` | `Sayuran.` |
+| 3 | `Apakah cara hitung berubah untuk 50, 100, dan 200 porsi?` | `Cara menghitungnya sama.` |
+| 4 | `Jika beberapa pesanan memakai bahan sama, apakah dihitung terpisah atau digabung?` | `Dihitung terpisah.` |
+| 5 | `Bagaimana sisa bahan ditangani?` | `Sebagian bahan dapat disimpan di kulkas, sedangkan bahan yang tidak dapat disimpan terpaksa dibuang.` |
+| 6 | `Harga bahan apa yang sering berubah?` | `Telur dan sayur-sayuran.` |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung N2: 
+
+> “Bahan sayuran.”
+
+> “Dihitung terpisah.”
+
+Kutipan pertama merupakan jawaban mengenai bahan yang sering kurang/salah hitung. Kutipan kedua menjelaskan cara perhitungan bahan untuk beberapa pesanan.
 
 #### N3
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | `Pelanggan` |
+| Hubungan dengan kasus | `Pelanggan yang pernah memesan 50 porsi nasi kotak untuk acara Persami.` |
+| Cara dan lama | `chat, satu hari` |
+| Izin | `ya (tertulis di chat)` |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | `Untuk acara apa pelanggan memesan dan berapa porsinya?` | `Acara Persami, 50 porsi. ` |
+| 2 | `Bagaimana cara menemukan katering dan apa kesulitannya?` | `Mendapatkan informasi dari kenalan teman; kesulitannya menemukan katering dengan harga yang diinginkan.` |
+| 3 | `Informasi apa yang ingin diketahui sebelum memesan?` | `Menu dan harga per porsi.` |
+| 4 | `Apakah pernah terjadi masalah pesanan?` | `Pernah mengalami keterlambatan. Pesanan untuk acara sekolah diminta tiba sebelum makan siang, tetapi sampai setelah jam makan siang.` |
+| 5 | `Pada pesanan 50 porsi untuk acara Persami sebelumnya, apakah pihak katering pernah menghubungi kembali untuk mengonfirmasi jumlah porsi, menu, atau waktu pengantaran sebelum hari acara?` | `Iya pihak katering pernah menghubungi kembali untuk konfirmasi.` |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung N3: 
 
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
+> “Menu dan harga per porsi.”
 
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
+> “Pernah sekali telat, memesan untuk acara sekolah, minta diantar sebelum jam makan siang, tetapi sampai ditempat setelah jam makan siang.”
 
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
+> “Iya, pihak katering pernah menghubungi kembali untuk konfirmasi.”
 
-### 5.4 Temuan awal
+Kutipan pertama menunjukkan informasi yang ingin diketahui sebelum memesan. Kutipan kedua menunjukkan pengalaman keterlambatan pengantaran. Kutipan ketiga menunjukkan bahwa pihak katering pernah melakukan konfirmasi ulang kepada pelanggan untuk memastikan pesanan.
 
-| Kode | Temuan | Bukti |
-|---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+## 5.4 Temuan awal
+
+### Temuan 1 — Pencatatan pesanan masih dilakukan melalui handphone.
+Pemilik menerima pesanan melalui WhatsApp dan pelanggan yang datang langsung. Informasi pesanan yang dicatat meliputi nama pelanggan, tanggal pengantaran, dan jumlah porsi.
+- **Bukti:** N1, pertanyaan 3–4.
+
+### Temuan 2 — Perhitungan bahan belum memiliki standar lengkap
+Sayuran disebut sebagai bahan yang sering salah dihitung atau kurang.
+- **Bukti:** Bukti: N1, pertanyaan 7; N2, pertanyaan 2.
+
+### Temuan 3 — Perhitungan kebutuhan bahan dan kegiatan belanja memiliki proses yang berbeda
+Pembelanja menyampaikan bahwa kebutuhan bahan untuk setiap pesanan dihitung secara terpisah. Sementara itu, pemilik menyatakan bahwa kegiatan belanja dapat digabung apabila terdapat pesanan yang waktunya berdekatan.
+- **Bukti:** N1, pertanyaan 8; N2, pertanyaan 4.
+
+### Temuan 4 — Pernah terjadi keterlambatan pengantaran pesanan
+Pelanggan pernah mengalami keterlambatan pengantaran nasi kotak untuk acara sekolah. Pesanan yang diminta tiba sebelum jam makan siang justru sampai setelah jam makan siang.
+- **Bukti:** N3, pertanyaan 4.
+
+### Temuan 5 — Pihak katering pernah melakukan konfirmasi ulang kepada pelanggan
+Pada pesanan 50 porsi untuk acara Persami, pelanggan menyatakan bahwa pihak katering pernah menghubungi kembali untuk melakukan konfirmasi pesanan.
+- **Bukti:** N3, pertanyaan 1 dan 5.
+
