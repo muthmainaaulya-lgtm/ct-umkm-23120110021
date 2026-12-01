@@ -213,17 +213,17 @@ Kutipan pertama merupakan jawaban mengenai bahan yang sering kurang/salah hitung
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `Untuk acara apa pelanggan memesan dan berapa porsinya?` | `Acara Persami, 50 porsi. ` |
+| 1 | `Untuk acara apa pelanggan memesan dan berapa porsinya?` | `Acara Persami, 50 porsi.` |
 | 2 | `Bagaimana cara menemukan katering dan apa kesulitannya?` | `Mendapatkan informasi dari kenalan teman; kesulitannya menemukan katering dengan harga yang diinginkan.` |
 | 3 | `Informasi apa yang ingin diketahui sebelum memesan?` | `Menu dan harga per porsi.` |
 | 4 | `Apakah pernah terjadi masalah pesanan?` | `Pernah mengalami keterlambatan. Pesanan untuk acara sekolah diminta tiba sebelum makan siang, tetapi sampai setelah jam makan siang.` |
-| 5 | `Pada pesanan 50 porsi untuk acara Persami sebelumnya, apakah pihak katering pernah menghubungi kembali untuk mengonfirmasi jumlah porsi, menu, atau waktu pengantaran sebelum hari acara?` | `Iya pihak katering pernah menghubungi kembali untuk konfirmasi.` |
+| 5 | `Pada pesanan 50 porsi untuk acara Persami sebelumnya, apakah pihak katering pernah menghubungi kembali untuk mengonfirmasi jumlah porsi, menu, atau waktu pengantaran sebelum hari acara?` | `Iya, pihak katering pernah menghubungi kembali untuk melakukan konfirmasi.` |
 
 Kutipan langsung N3: 
 
 > “Menu dan harga per porsi.”
 
-> “Pernah sekali telat, memesan untuk acara sekolah, minta diantar sebelum jam makan siang, tetapi sampai ditempat setelah jam makan siang.”
+> “Pernah sekali telat, memesan untuk acara sekolah, minta diantar sebelum jam makan siang, tetapi sampai di tempat setelah jam makan siang.”
 
 > “Iya, pihak katering pernah menghubungi kembali untuk konfirmasi.”
 
@@ -235,9 +235,9 @@ Kutipan pertama menunjukkan informasi yang ingin diketahui sebelum memesan. Kuti
 Pemilik menerima pesanan melalui WhatsApp dan pelanggan yang datang langsung. Informasi pesanan yang dicatat meliputi nama pelanggan, tanggal pengantaran, dan jumlah porsi.
 - **Bukti:** N1, pertanyaan 3–4.
 
-### Temuan 2 — Perhitungan bahan belum memiliki standar lengkap
-Sayuran disebut sebagai bahan yang sering salah dihitung atau kurang.
-- **Bukti:** Bukti: N1, pertanyaan 7; N2, pertanyaan 2.
+### Temuan 2 — Perhitungan kebutuhan bahan belum seluruhnya memiliki takaran standar
+Sayuran juga disebut sebagai bahan yang sering salah dihitung atau kurang.
+- **Bukti:** N1, pertanyaan 7; N2, pertanyaan 2.
 
 ### Temuan 3 — Perhitungan kebutuhan bahan dan kegiatan belanja memiliki proses yang berbeda
 Pembelanja menyampaikan bahwa kebutuhan bahan untuk setiap pesanan dihitung secara terpisah. Sementara itu, pemilik menyatakan bahwa kegiatan belanja dapat digabung apabila terdapat pesanan yang waktunya berdekatan.
