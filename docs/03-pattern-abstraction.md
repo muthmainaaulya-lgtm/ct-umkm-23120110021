@@ -128,9 +128,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | `Pencatatan pesanan dilakukan oleh pemilik melalui handphone. Pesanan dapat masuk melalui WhatsApp maupun pelanggan yang datang langsung.` | `1 dari 1 pemilik yang diwawancarai menerima pesanan melalui WhatsApp dan pelanggan langsung serta mencatatnya melalui handphone.` | `N1, pertanyaan 3–4` | `FW1 menyediakan form dengan atribut namaPelanggan, tanggalAntar, jumlahPorsi, dan idMenu. Pencatatan menggunakan satu format meskipun pesanan berasal dari kanal berbeda.` |
+| P2 | `Perhitungan kebutuhan bahan belum sepenuhnya memiliki takaran standar. Sayuran juga disebut sebagai bahan yang sering salah dihitung atau kurang.` | `2 dari 2 narasumber operasional menyampaikan persoalan terkait perhitungan bahan. N1 menyebut takaran bahan belum seluruhnya memiliki standar tetap, sedangkan N2 menyebut sayuran sering salah dihitung atau kurang.` | `N1, pertanyaan 5 dan 7; N2, pertanyaan 2–3` | `FW2 menggunakan data komposisi bahan dan takaran per porsi pada setiap menu. Jumlah bahan dihitung berdasarkan jumlah porsi dan porsi cadangan. Takaran perlu dapat diperiksa atau disesuaikan oleh pemilik.` |
+| P3 | `Perhitungan kebutuhan bahan untuk pesanan dan kegiatan belanja gabungan merupakan dua proses yang berbeda. Pembelanja menghitung kebutuhan setiap pesanan secara terpisah, sedangkan pemilik dapat menggabungkan belanja untuk pesanan yang waktunya berdekatan.` | `2 dari 2 narasumber operasional menjelaskan proses tersebut: N2 menyebut perhitungan dilakukan terpisah, sedangkan N1 menyebut belanja pesanan yang berdekatan dapat digabung.` | `N1, pertanyaan 8; N2, pertanyaan 4–5` | `Sistem memisahkan perhitungan kebutuhan bahan setiap pesanan dari proses penggabungan kebutuhan bahan untuk belanja. Bonus menjumlahkan bahan yang sama dari beberapa pesanan.` |
 
 ### 5.2 Model data
 
@@ -138,34 +138,50 @@ Diagram (dianjurkan). Ganti nama entitas dan atribut:
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    MENU ||--o{ PESANAN : "Dipilih"
+
+    MENU {
+        string idMenu PK
+        string namaMenu
+        string komposisiBahan
+        string takaranPerPorsi
+        string satuanBahan
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    PESANAN {
+        string idPesanan PK
+        string namaPelanggan
+        date tanggalAntar
+        int jumlahPorsi
+        int porsiCadangan
+        string idMenu FK
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas (satu kalimat): `Satu menu dapat digunakan pada banyak pesanan, sedangkan setiap pesanan memilih satu menu. Data komposisi bahan, takaran per porsi, dan satuan bahan dari menu digunakan untuk menghitung kebutuhan bahan berdasarkan jumlah porsi dan porsi cadangan pada pesanan.`
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| `PESANAN` | `idPesanan` (PK) | `teks` | `PSN001` | `FW1, FW2, Bonus` |
+| `PESANAN` | `namaPelanggan` | `teks` | `Pelanggan A` | `FW1` |
+| `PESANAN` | `tanggalAntar` | `tanggal` | `2026-12-05` | `FW1, Bonus` |
+| `PESANAN` | `jumlahPorsi` | `angka` | `50` | `FW1, FW2, Bonus` |
+| `PESANAN` | `porsiCadangan` | `angka` | `2` | `FW1, FW2, P2` |
+| `PESANAN` | `idMenu` (FK) | `teks` | `MENU001` | `FW1, FW2` |
+| `MENU` | `idMenu` (PK) | `teks` | `MENU001` | `FW1, FW2` |
+| `MENU` | `namaMenu` | `teks` | `Ayam goreng` | `FW1, FW2` |
+| `MENU` | `komposisiBahan` | `daftar teks` | `beras` | `FW2, Bonus` |
+| `MENU` | `takaranPerPorsi` | `daftar angka` | `0.2` | `FW2, P2` |
+| `MENU` | `satuanBahan` | `daftar teks` | `Liter` | `FW2, Bonus` |
+
+Penjelasan :
+Setiap item pada komposisiBahan, takaranPerPorsi, dan satuanBahan memiliki urutan yang saling berpasangan. Contohnya, bahan beras memiliki takaran 0,2 liter per porsi. Berdasarkan keterangan N1 pada pertanyaan 5, kebutuhan beras untuk 20 porsi adalah sekitar 4 liter, sehingga contoh takaran tersebut diperoleh dari 4 liter dibagi 20 porsi. Nilai takaran bahan lain perlu dikonfirmasi kepada pemilik katering sebelum digunakan sebagai data resep aplikasi.
+
+Penting: angka 0,2 liter untuk beras berasal dari jawaban N1. Jangan mengisi takaran telur, minyak, sayuran, atau bahan lain dengan angka perkiraan lalu menganggapnya sebagai data hasil wawancara. Kamu perlu meminta takaran yang sebenarnya kepada pemilik atau menandai data contoh aplikasi sebagai data simulasi.
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| `Nomor WhatsApp atau nomor telepon pelanggan` | `Tidak diperlukan untuk menghitung kebutuhan bahan baku maupun membuat daftar belanja. FW1 cukup menyimpan nama pelanggan dan informasi pesanan. Informasi kontak tidak dikumpulkan karena tidak digunakan oleh fitur aplikasi.` |
+| `Riwayat percakapan WhatsApp pelanggan` | `N1 menyebut pesanan masuk melalui WhatsApp, tetapi FW1 hanya membutuhkan informasi pesanan seperti nama pelanggan, tanggal pengantaran, jumlah porsi, dan menu. Isi percakapan tidak diperlukan oleh FW1 maupun FW2.` |
+| `Harga bahan dan harga jual per porsi` | `N1 dan N2 menyebut harga beberapa bahan dapat berubah, sedangkan N3 ingin mengetahui menu dan harga per porsi. Namun, FW1, FW2, dan Bonus berfokus pada pencatatan pesanan dan perhitungan kebutuhan bahan, bukan perhitungan biaya produksi maupun keuntungan. Oleh karena itu, data harga tidak dimasukkan ke model data.` |
