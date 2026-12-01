@@ -96,9 +96,8 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | `Form pesanan` |
+| FW2 | `Kalkulator bahan baku dari jumlah porsi & menu` |
 
 ### 5.2 Pohon masalah
 
@@ -106,25 +105,31 @@ Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini a
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+    R["Pemilik katering rumahan mengalami kesulitan dalam menghitung kebutuhan bahan baku untuk setiap pesanan nasi kotak karena perhitungan masih dilakukan secara manual menggunakan kalkulator. Jumlah bahan dihitung berdasarkan jumlah porsi, tetapi belum seluruhnya memiliki takaran standar. Selain itu, perhitungan bahan untuk beberapa pesanan masih dilakukan secara terpisah sehingga berisiko menyebabkan kekurangan atau kelebihan bahan saat belanja."]
+    R --> A["1. Penerimaan dan pencatatan pesanan"]
+    R --> B["2. Perhitungan kebutuhan bahan baku"]
+    R --> C["3. Persiapan dan penggabungan belanja"]
+
+    A --> A1["1.1 Catat informasi pelanggan dan pesanan"]
+    A --> A2["1.2 Periksa jumlah porsi dan tanggal pengantaran"]
+    A1 --> A11["1.1.1 Masukkan data pesanan melalui form (FW1)"]
+    A2 --> A21["1.2.1 Periksa kelengkapan data pesanan"]
+
+    B --> B1["2.1 Hitung kebutuhan bahan berdasarkan menu dan jumlah porsi"]
+    B --> B2["2.2 Sesuaikan jumlah bahan dengan porsi cadangan"]
+    B1 --> B11["2.1.1 Hitung kebutuhan bahan baku secara otomatis (FW2)"]
+    B2 --> B21["2.2.1 Periksa takaran bahan dan kebutuhan tambahan"]
+
+    C --> C1["3.1 Periksa kebutuhan bahan dari setiap pesanan"]
+    C --> C2["3.2 Periksa persediaan bahan yang masih tersedia"]
+    C1 --> C11["3.1.1 Gabungkan kebutuhan bahan dari beberapa pesanan (Bonus)"]
+    C2 --> C21["3.2.1 Pisahkan bahan yang dapat disimpan dan yang mudah rusak"]
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. `Penerimaan dan pencatatan pesanan` | `N1, pertanyaan 3–4: pesanan diterima melalui WhatsApp dan pelanggan langsung, kemudian dicatat di handphone.` |
+| 2. `Perhitungan kebutuhan bahan baku` | `N1, pertanyaan 5–7; N2, pertanyaan 2–3: perhitungan menggunakan kalkulator, takaran belum seluruhnya memiliki standar tetap, dan sayuran sering salah dihitung atau kurang.` |
+| 3. `Persiapan dan penggabungan belanja` | `N1, pertanyaan 8; N2, pertanyaan 4–5: belanja pesanan berdekatan dapat digabung, kebutuhan bahan dihitung terpisah, dan sebagian bahan dapat disimpan.` |
