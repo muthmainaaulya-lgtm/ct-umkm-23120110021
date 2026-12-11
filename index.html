@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catatan</title>
-  <meta name="description" content="Aplikasi contoh starter: catatan yang tersimpan di browser, dengan ekspor dan impor JSON.">
-  <meta name="theme-color" content="#0f6657">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6657'/%3E%3Cpath d='M10 9h12M10 16h12M10 23h7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Dapur Rahman — Kalkulator Bahan Baku Katering Rumahan</title>
+  <meta name="description" content="Aplikasi katering rumahan: catat pesanan nasi kotak, hitung kebutuhan bahan baku per menu, dan gabungkan daftar belanja dari beberapa pesanan sekaligus.">
+  <meta name="theme-color" content="#b8511e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8511e'/%3E%3Cpath d='M7 13h18l-2 12H9z' fill='%23fff'/%3E%3Cpath d='M13 13V9a3 3 0 0 1 6 0v4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,66 +15,185 @@
   <!-- GANTI: nama aplikasi dan kalimat pendek tentang kasusmu -->
   <header class="app-header">
     <div class="wrap header-inner">
-      <span class="app-mark" aria-hidden="true"></span>
-      <div>
-        <h1 class="app-title">Catatan</h1>
-        <p class="app-lead">Aplikasi contoh. Data tersimpan di browser ini.</p>
+      <span class="app-mark" aria-hidden="true"></true>
+          <svg viewBox="0 0 32 32" width="40" height="40">
+            <path d="M7 13h18l-2 12H9z" fill="currentColor"/>
+            <path d="M13 13V9a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </span>
+      <div class="header-text">
+        <h1 class="app-title">Dapur Rahman</h1>
+        <p class="app-lead">Kalkulator Bahan Baku Katering Rumahan</p>
       </div>
     </div>
+
+        <nav class="wrap tabs" aria-label="Navigasi fitur" role="tablist">
+      <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-pesanan" data-tab="pesanan">
+        <span class="tab-num">1</span> Pesanan
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-kalkulator" data-tab="kalkulator">
+        <span class="tab-num">2</span> Kalkulator Bahan
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-belanja" data-tab="belanja">
+        <span class="tab-num">3</span> Belanja Gabungan
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-data" data-tab="data">
+        <span class="tab-num">4</span> Cadangan Data
+      </button>
+    </nav>
   </header>
 
   <main id="main" class="wrap layout">
-    <!-- FORMULIR: tambah dan ubah data -->
-    <section class="panel area-form" aria-labelledby="form-title">
-      <h2 id="form-title" class="panel-title">Tulis catatan</h2>
-      <form id="note-form" class="form" novalidate>
-        <div class="field">
-          <label for="note-title">Judul</label>
-          <input id="note-title" name="title" type="text" maxlength="80" required
-                 autocomplete="off" aria-describedby="title-error">
-          <p id="title-error" class="field-error" hidden>Judul wajib diisi.</p>
+
+    <!-- TAB 1: PESANAN (FW1) -->
+    <section id="panel-pesanan" class="panel panel-tab is-active" role="tabpanel" aria-labelledby="tab-pesanan">
+      <div class="panel-head">
+        <h2 class="panel-title">Form Pesanan <span class="panel-tag">FW1</span></h2>
+        <span id="pesanan-count" class="count"></span>
+      </div>
+      <p class="panel-note">Catat setiap pesanan nasi kotak. Pesanan yang sama tanggalnya bisa digabung di menu Belanja.</p>
+
+      <form id="pesanan-form" class="form" novalidate>
+        <input type="hidden" id="pesanan-id" name="id">
+        <div class="grid-2">
+          <div class="field">
+            <label for="pesanan-nama">Nama pelanggan / acara</label>
+            <input id="pesanan-nama" name="namaPelanggan" type="text" maxlength="80" required
+                   placeholder="mis. Bu Sari (Arisan RT 03)" autocomplete="off"
+                   aria-describedby="nama-error">
+            <p id="nama-error" class="field-error" hidden>Nama pelanggan wajib diisi.</p>
+          </div>
+          <div class="field">
+            <label for="pesanan-menu">Menu pilihan</label>
+            <select id="pesanan-menu" name="idMenu" required aria-describedby="menu-error">
+              <option value="">— Pilih menu —</option>
+            </select>
+            <p id="menu-error" class="field-error" hidden>Menu wajib dipilih.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="pesanan-tanggal">Tanggal antar</label>
+            <input id="pesanan-tanggal" name="tanggalAntar" type="date" required aria-describedby="tanggal-error">
+            <p id="tanggal-error" class="field-error" hidden>Tanggal antar minimal besok (H-1).</p>
+          </div>
+          <div class="field">
+            <label for="pesanan-jumlah">Jumlah porsi <span class="optional">(min. 5)</span></label>
+            <input id="pesanan-jumlah" name="jumlahPorsi" type="number" min="5" step="1" required
+                   placeholder="mis. 30" aria-describedby="jumlah-error">
+            <p id="jumlah-error" class="field-error" hidden>Minimal 5 porsi.</p>
+          </div>
         </div>
         <div class="field">
-          <label for="note-body">Isi <span class="optional">(boleh kosong)</span></label>
-          <textarea id="note-body" name="body" rows="4" maxlength="500"></textarea>
+          <label for="pesanan-cadangan">Porsi cadangan <span class="optional">(boleh 0, untuk tamu tambahan)</span></label>
+          <input id="pesanan-cadangan" name="porsiCadangan" type="number" min="0" step="1" value="0">
+          <p id="cadangan-error" class="field-error" hidden>Porsi cadangan tidak boleh negatif.</p>
         </div>
         <div class="form-actions">
-          <button id="submit-btn" class="btn btn-primary" type="submit">Simpan catatan</button>
-          <button id="cancel-btn" class="btn btn-secondary" type="button" hidden>Batal ubah</button>
+          <button id="pesanan-submit" class="btn btn-primary" type="submit">Simpan pesanan</button>
+          <button id="pesanan-cancel" class="btn btn-secondary" type="button" hidden>Batal ubah</button>
         </div>
       </form>
-    </section>
 
-    <!-- DAFTAR: hasil render dari state -->
-    <section class="panel area-list" aria-labelledby="list-title">
-      <div class="panel-head">
-        <h2 id="list-title" class="panel-title" tabindex="-1">Daftar catatan</h2>
-        <span id="note-count" class="count"></span>
+      <div class="divider"></div>
+
+      <div class="list-head">
+        <h3 class="list-title">Daftar pesanan</h3>
       </div>
-      <ul id="note-list" class="note-list"></ul>
-      <p id="empty-state" class="empty" hidden>Belum ada catatan. Tulis yang pertama lewat formulir.</p>
+      <ul id="pesanan-list" class="card-list" aria-live="polite"></ul>
+      <p id="pesanan-empty" class="empty" hidden>Belum ada pesanan. Isi form di atas untuk menambahkan.</p>
     </section>
 
-    <!-- DATA: cadangan dan pemulihan -->
-    <section class="panel area-data" aria-labelledby="data-title">
-      <h2 id="data-title" class="panel-title">Cadangan data</h2>
-      <p class="panel-note">Ekspor untuk menyimpan salinan. Impor mengganti semua data dengan isi file.</p>
+    <!-- TAB 2: KALKULATOR BAHAN (FW2) -->
+     <section id="panel-kalkulator" class="panel panel-tab" role="tabpanel" aria-labelledby="tab-kalkulator" hidden>
+      <div class="panel-head">
+        <h2 class="panel-title">Kalkulator Bahan Baku <span class="panel-tag">FW2</span></h2>
+      </div>
+      <p class="panel-note">Hitung kebutuhan bahan untuk satu menu berdasarkan jumlah porsi + porsi cadangan.</p>
+
+      <form id="kalkulator-form" class="form" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="kalk-menu">Menu</label>
+            <select id="kalk-menu" name="idMenu" required>
+              <option value="">— Pilih menu —</option>
+            </select>
+            <p id="kalk-menu-error" class="field-error" hidden>Menu wajib dipilih.</p>
+          </div>
+          <div class="field">
+            <label for="kalk-jumlah">Jumlah porsi <span class="optional">(min. 5)</span></label>
+            <input id="kalk-jumlah" name="jumlahPorsi" type="number" min="5" step="1" required placeholder="mis. 30">
+            <p id="kalk-jumlah-error" class="field-error" hidden>Minimal 5 porsi.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="kalk-cadangan">Porsi cadangan</label>
+          <input id="kalk-cadangan" name="porsiCadangan" type="number" min="0" step="1" value="0">
+          <p id="kalk-cadangan-error" class="field-error" hidden>Porsi cadangan tidak boleh negatif.</p>
+        </div>
+        <div class="form-actions">
+          <button id="kalk-submit" class="btn btn-primary" type="submit">Hitung bahan</button>
+          <button id="kalk-use-pesanan" class="btn btn-secondary" type="button">Ambil dari pesanan tersimpan</button>
+        </div>
+      </form>
+
+      <div id="kalk-result" class="result-area" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- TAB 3: BELANJA GABUNGAN (BONUS) -->
+    <section id="panel-belanja" class="panel panel-tab" role="tabpanel" aria-labelledby="tab-belanja" hidden>
+      <div class="panel-head">
+        <h2 class="panel-title">Daftar Belanja Gabungan <span class="panel-tag bonus">Bonus</span></h2>
+      </div>
+      <p class="panel-note">Pilih beberapa pesanan, lalu gabungkan kebutuhan bahannya otomatis. Bahan yang sama dijumlahkan.</p>
+
+      <div class="belanja-toolbar">
+        <label class="check-line">
+          <input id="belanja-toggle-all" type="checkbox">
+          <span>Pilih / kosongkan semua pesanan</span>
+        </label>
+        <button id="belanja-hitung" class="btn btn-primary" type="button">Gabungkan belanja</button>
+      </div>
+
+      <div id="belanja-pesanan-list" class="belanja-pick" aria-live="polite"></div>
+      <p id="belanja-empty" class="empty" hidden>Belum ada pesanan tersimpan. Tambahkan pesanan di tab 1 dulu.</p>
+
+      <div id="belanja-result" class="result-area" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- ============ TAB 4: CADANGAN DATA ============ -->
+    <section id="panel-data" class="panel panel-tab" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <div class="panel-head">
+        <h2 class="panel-title">Cadangan Data</h2>
+      </div>
+      <p class="panel-note">Ekspor untuk menyimpan salinan. Impor mengganti <strong>semua</strong> data (menu + pesanan) dengan isi file.</p>
       <div class="data-actions">
         <button id="export-btn" class="btn btn-secondary" type="button">Ekspor JSON</button>
         <button id="import-btn" class="btn btn-secondary" type="button">Impor JSON</button>
       </div>
       <button id="reset-btn" class="btn btn-link data-reset" type="button">Kembalikan data contoh</button>
       <input id="import-file" type="file" accept=".json,application/json" aria-label="Pilih file JSON untuk diimpor" hidden>
+
+      <div class="divider"></div>
+      <div class="data-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="stat-menu">0</span>
+          <span class="stat-label">Menu tersimpan</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="stat-pesanan">0</span>
+          <span class="stat-label">Pesanan tersimpan</span>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="wrap app-footer">
-    <p>Starter proyek Computational Thinking. Ganti aplikasi contoh ini dengan aplikasi kasusmu.</p>
+    <p>Dapur Rahman · Computational Thinking UMKM · NIM 23120110021 · Data tersimpan di browser ini (localStorage).</p>
   </footer>
 
   <p id="status" class="status" role="status" aria-live="polite"></p>
 
-  <!-- Urutan penting: storage.js dulu, baru app.js yang memakainya -->
   <script src="js/storage.js"></script>
   <script src="js/app.js"></script>
 </body>
