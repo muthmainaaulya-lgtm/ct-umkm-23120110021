@@ -2,21 +2,67 @@
   "app": "katering-23120110021",
   "version": 1,
   "data": {
-    "catatan": [
+    "menu": [
       {
-        "id": "contoh-1",
-        "title": "Data tersimpan di browser",
-        "body": "Catatan ini disimpan di localStorage. Coba ubah atau hapus, lalu muat ulang halaman. Perubahannya tetap ada."
+        "id": "MENU001",
+        "namaMenu": "Nasi Ayam Goreng",
+        "komposisiBahan": ["Beras", "Daging ayam", "Telur", "Minyak goreng", "Bawang merah", "Sayur bayam"],
+        "takaranPerPorsi": [0.2, 0.12, 1, 0.03, 0.015, null],
+        "satuanBahan": ["Liter", "Kg", "Butir", "Liter", "Kg", null]
       },
       {
-        "id": "contoh-2",
-        "title": "Cadangkan dengan Ekspor JSON",
-        "body": "Tombol Ekspor JSON mengunduh semua data menjadi satu file. File itu bisa dimasukkan lagi lewat Impor JSON, misalnya di HP lain."
+        "id": "MENU002",
+        "namaMenu": "Nasi Rendang",
+        "komposisiBahan": ["Beras", "Daging sapi", "Santan", "Cabai merah", "Bawang merah"],
+        "takaranPerPorsi": [0.2, 0.1, 0.1, 0.01, 0.015],
+        "satuanBahan": ["Liter", "Kg", "Liter", "Kg", "Kg"]
       },
       {
-        "id": "contoh-3",
-        "title": "Ganti aplikasi contoh ini",
-        "body": "Buka js/app.js. Bagian bertanda FITUR KAMU adalah tempat fitur wajib kasusmu dibangun."
+        "id": "MENU003",
+        "namaMenu": "Nasi Tempe Orek",
+        "komposisiBahan": ["Beras", "Tempe", "Cabai rawit", "Bawang putih", "Kecap manis", "Sayur kacang panjang"],
+        "takaranPerPorsi": [0.2, 0.08, 0.005, 0.01, 0.02, null],
+        "satuanBahan": ["Liter", "Kg", "Kg", "Kg", "Liter", null]
+      },
+      {
+        "id": "MENU004",
+        "namaMenu": "Nasi Telur Balado",
+        "komposisiBahan": ["Beras", "Telur", "Cabai merah", "Bawang merah", "Tomat"],
+        "takaranPerPorsi": [0.2, 1, 0.015, 0.01, 0.04],
+        "satuanBahan": ["Liter", "Butir", "Kg", "Kg", "Kg"]
+      },
+      {
+        "id": "MENU005",
+        "namaMenu": "Nasi Ikan Kembung Bakar",
+        "komposisiBahan": ["Beras", "Ikan kembung", "Bumbu bakar", "Kecap manis", "Lalapan timun"],
+        "takaranPerPorsi": [0.2, 0.1, 0.02, 0.015, null],
+        "satuanBahan": ["Liter", "Kg", "Kg", "Liter", null]
+      }
+    ],
+    "pesanan": [
+      {
+        "id": "PSN001",
+        "namaPelanggan": "Bu Sari (Arisan RT 03)",
+        "idMenu": "MENU001",
+        "tanggalAntar": "2026-12-15",
+        "jumlahPorsi": 30,
+        "porsiCadangan": 3
+      },
+      {
+        "id": "PSN002",
+        "namaPelanggan": "Pak Hendra (Kantor)",
+        "idMenu": "MENU002",
+        "tanggalAntar": "2026-12-15",
+        "jumlahPorsi": 50,
+        "porsiCadangan": 5
+      },
+      {
+        "id": "PSN003",
+        "namaPelanggan": "Warga Undangan Bu Mira",
+        "idMenu": "MENU004",
+        "tanggalAntar": "2026-12-17",
+        "jumlahPorsi": 20,
+        "porsiCadangan": 2
       }
     ]
   }
