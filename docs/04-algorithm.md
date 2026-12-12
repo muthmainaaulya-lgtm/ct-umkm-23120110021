@@ -151,34 +151,34 @@ Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan d
 ```mermaid
 
 flowchart TD
-    S(["Mulai"]) --> I["Tampilkan form pesanan"]
-    I --> A["Masukkan namaPelanggan, idMenu, tanggalAntar, jumlahPorsi, dan porsiCadangan"]
+    S(["Mulai"]) --> A["Tampilkan form pesanan"]
+    A --> B["Masukkan namaPelanggan, idMenu, tanggalAntar, jumlahPorsi, dan porsiCadangan"]
+    B --> C{"namaPelanggan terisi?"}
 
-    A --> V1{"namaPelanggan terisi?"}
-    V1 -- "Tidak" --> E1["Tampilkan galat: nama pelanggan wajib diisi"]
-    V1 -- "Ya" --> V2{"idMenu tersedia dalam MENU?"}
+    C -- "Tidak" --> E1["Galat: Nama pelanggan wajib diisi"]
+    C -- "Ya" --> D{"idMenu tersedia?"}
 
-    V2 -- "Tidak" --> E2["Tampilkan galat: menu tidak tersedia"]
-    V2 -- "Ya" --> V3{"jumlahPorsi bilangan bulat dan minimal 5?"}
+    D -- "Tidak" --> E2["Galat: Menu tidak tersedia"]
+    D -- "Ya" --> F{"tanggalAntar terisi?"}
 
-    V3 -- "Tidak" --> E3["Tampilkan galat: jumlah pesanan minimal 5 porsi"]
-    V3 -- "Ya" --> V4{"porsiCadangan bilangan bulat dan minimal 0?"}
+    F -- "Tidak" --> E3["Galat: Tanggal antar wajib diisi"]
+    F -- "Ya" --> F1{"tanggalAntar minimal satu hari setelah hari ini?"}
 
-    V4 -- "Tidak" --> E4["Tampilkan galat: porsi cadangan tidak valid"]
-    V4 -- "Ya" --> V5{"tanggalAntar terisi?"}
+    F1 -- "Tidak" --> E4["Galat: Tanggal antar minimal satu hari setelah hari ini"]
+    F1 -- "Ya" --> G{"jumlahPorsi bilangan bulat dan minimal 5?"}
 
-    V5 -- "Tidak" --> E5["Tampilkan galat: tanggal antar wajib diisi"]
-    V5 -- "Ya" --> V6{"tanggalAntar >= tanggalHariIni + 1 hari kalender?"}
+    G -- "Tidak" --> E5["Galat: Jumlah pesanan minimal 5 porsi"]
+    G -- "Ya" --> H{"porsiCadangan bilangan bulat dan minimal 0?"}
 
-    V6 -- "Tidak" --> E6["Tampilkan galat: tanggal antar minimal satu hari setelah hari ini"]
-    V6 -- "Ya" --> P["Buat idPesanan baru"]
+    H -- "Tidak" --> E6["Galat: Porsi cadangan harus berupa bilangan bulat minimal 0"]
+    H -- "Ya" --> I["Buat idPesanan baru"]
 
-    P --> D{"idPesanan sudah digunakan?"}
-    D -- "Ya" --> P
-    D -- "Tidak" --> Q["Simpan data ke PESANAN"]
+    I --> J{"idPesanan sudah digunakan?"}
+    J -- "Ya" --> I
+    J -- "Tidak" --> K["Simpan data pesanan ke PESANAN"]
 
-    Q --> O["Tampilkan konfirmasi pesanan berhasil"]
-    O --> X(["Selesai"])
+    K --> L["Tampilkan pesan Pesanan berhasil disimpan"]
+    L --> X(["Selesai"])
 
     E1 --> X
     E2 --> X
@@ -209,14 +209,6 @@ PROSES_INPUT_PESANAN(namaPelanggan, idMenu, tanggalAntar, jumlahPorsi, porsiCada
         KEMBALIKAN galat "Menu tidak tersedia"
     AKHIR JIKA
 
-    JIKA jumlahPorsi bukan bilangan bulat ATAU jumlahPorsi kurang dari 5 MAKA
-        KEMBALIKAN galat "Jumlah pesanan minimal 5 porsi"
-    AKHIR JIKA
-
-    JIKA porsiCadangan bukan bilangan bulat ATAU porsiCadangan kurang dari 0 MAKA
-        KEMBALIKAN galat "Porsi cadangan harus berupa bilangan bulat minimal 0"
-    AKHIR JIKA
-
     JIKA tanggalAntar kosong MAKA
         KEMBALIKAN galat "Tanggal antar wajib diisi"
     AKHIR JIKA
@@ -225,13 +217,23 @@ PROSES_INPUT_PESANAN(namaPelanggan, idMenu, tanggalAntar, jumlahPorsi, porsiCada
         KEMBALIKAN galat "Tanggal antar minimal satu hari setelah hari ini"
     AKHIR JIKA
 
+    JIKA jumlahPorsi bukan bilangan bulat ATAU jumlahPorsi < 5 MAKA
+        KEMBALIKAN galat "Jumlah pesanan minimal 5 porsi"
+    AKHIR JIKA
+
+    JIKA porsiCadangan bukan bilangan bulat ATAU porsiCadangan < 0 MAKA
+        KEMBALIKAN galat "Porsi cadangan harus berupa bilangan bulat minimal 0"
+    AKHIR JIKA
+
     BUAT idPesanan baru
 
     SELAMA idPesanan sudah digunakan dalam PESANAN
         BUAT idPesanan baru
     SELESAI SELAMA
 
-    Simpan idPesanan, namaPelanggan, tanggalAntar, jumlahPorsi, porsiCadangan, dan idMenu ke dalam PESANAN
+    Simpan idPesanan, namaPelanggan, tanggalAntar,
+    jumlahPorsi, porsiCadangan, dan idMenu
+    ke dalam PESANAN
 
     Tampilkan pesan "Pesanan berhasil disimpan"
 
@@ -240,79 +242,73 @@ PROSES_INPUT_PESANAN(namaPelanggan, idMenu, tanggalAntar, jumlahPorsi, porsiCada
 SELESAI
 ```
 
-Catatan:
-tanggalHariIni merupakan tanggal sistem saat proses pemesanan dilakukan,
-bukan atribut yang disimpan dalam entitas PESANAN.
-
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
 | K1 | `namaPelanggan kosong` | `Sistem menampilkan pesan nama pelanggan wajib diisi` | `Aturan validasi sistem` |
-| K2 | `idMenu tidak dipilih atau tidak tersedia` | `Sistem menampilkan pesan menu tidak tersedia.` | `Data model MENU` |
+| K2 | `idMenu tidak dipilih atau tidak tersedia` | `Sistem menampilkan pesan menu tidak tersedia.` | `Model data MENU` |
 | K3 | `jumlahPorsi kurang dari 5` | `Sistem menolak pesanan dan menampilkan pesan minimal 5 porsi` | `Data wawancara: minimum pesanan 5 porsi` |
-| K4 | `tanggalAntar < tanggalHariIni + 1 hari kalender` | `Sistem menolak pesanan dan meminta tanggal antar minimal satu hari setelah tanggal hari ini` | `Data wawancara: pemesanan dilakukan paling lambat H-1` |
-| K5 | `Porsi cadangan negatif atau bukan bilangan bulat` | `Sistem menolak input dan menampilkan pesan  "Porsi cadangan harus berupa bilangan bulat minimal 0"` | `Aturan validasi sistem` |
-| K6 | `tanggalAntar kosong` | `Sistem menolak pesanan dan menampilkan pesan tanggal antar wajib diisi` | `Aturan validasi sistem` |
+| K4 | `tanggalAntar kurang dari H-1` | `Sistem menolak pesanan dan meminta tanggal antar minimal satu hari setelah hari ini` | `Data wawancara: batas pemesanan paling lambat H-1` |
+| K5 | `Porsi cadangan negatif atau bukan bilangan bulat` | `Sistem menolak input dan menampilkan pesan "Porsi cadangan harus berupa bilangan bulat minimal 0"` | `Aturan validasi sistem` |
 
-### FW2 · `Kalkulator Bahan Baku`
+### FW2 · `Kalkulator bahan baku dari jumlah porsi & menu`
 
 **Input:** `idMenu (teks), jumlahPorsi (bilangan bulat), dan porsiCadangan (bilangan bulat).`
 
 Data menu diambil dari entitas MENU, yaitu komposisiBahan, takaranPerPorsi, dan satuanBahan.
 
-**Output:** `Daftar kebutuhan bahan baku berdasarkan menu dan total porsi (jumlahPorsi + porsiCadangan). Sistem menghitung kebutuhan bahan yang memiliki takaran dan satuan tersedia. Bahan yang takarannya belum tersedia ditampilkan dengan keterangan "Takaran belum tersedia". Jika semua takaran belum tersedia, sistem menampilkan pemberitahuan
-bahwa kebutuhan bahan belum dapat dihitung secara pasti.`
+**Output:** `Daftar kebutuhan bahan baku berdasarkan menu dan total porsi (jumlahPorsi + porsiCadangan). Jika takaran tersedia, sistem menghitung kebutuhan bahan. Jika takaran belum tersedia, sistem menampilkan nama bahan beserta pemberitahuan bahwa takaran belum tersedia.`
 
 **Flowchart**
 
 ```mermaid
+
 flowchart TD
-    S(["Mulai"]) --> I["Tampilkan form kalkulator bahan baku"]
-    I --> A["Masukkan idMenu, jumlahPorsi, dan porsiCadangan"]
+    S(["Mulai"]) --> A["Tampilkan form kalkulator bahan baku"]
+    A --> B["Masukkan idMenu, jumlahPorsi, dan porsiCadangan"]
 
-    A --> V1{"idMenu terisi?"}
-    V1 -- "Tidak" --> E1["Tampilkan galat: Menu wajib dipilih"]
-    V1 -- "Ya" --> V2{"jumlahPorsi bilangan bulat dan minimal 5?"}
+    B --> C{"idMenu terisi?"}
+    C -- "Tidak" --> E["Galat: Menu wajib dipilih"]
+    C -- "Ya" --> D{"jumlahPorsi bilangan bulat dan minimal 5?"}
 
-    V2 -- "Tidak" --> E2["Tampilkan galat: Jumlah pesanan minimal 5 porsi"]
-    V2 -- "Ya" --> V3{"porsiCadangan bilangan bulat dan minimal 0?"}
+    D -- "Tidak" --> E1["Galat: Jumlah pesanan minimal 5 porsi"]
+    D -- "Ya" --> F{"porsiCadangan bilangan bulat dan minimal 0?"}
 
-    V3 -- "Tidak" --> E3["Tampilkan galat: Porsi cadangan tidak valid"]
-    V3 -- "Ya" --> M["Cari data MENU berdasarkan idMenu"]
+    F -- "Tidak" --> E2["Galat: Porsi cadangan harus berupa bilangan bulat minimal 0"]
+    F -- "Ya" --> G["Cari data MENU berdasarkan idMenu"]
 
-    M --> D{"Menu ditemukan?"}
-    D -- "Tidak" --> E4["Tampilkan galat: Menu tidak tersedia"]
-    D -- "Ya" --> C{"komposisiBahan tersedia?"}
+    G --> H{"Menu ditemukan?"}
+    H -- "Tidak" --> E3["Galat: Menu tidak tersedia"]
+    H -- "Ya" --> I["Hitung totalPorsi = jumlahPorsi + porsiCadangan"]
 
-    C -- "Tidak" --> E5["Tampilkan galat: Komposisi bahan menu belum tersedia"]
-    C -- "Ya" --> P["Hitung totalPorsi = jumlahPorsi + porsiCadangan"]
+    I --> J1{"komposisiBahan kosong?"}
 
-    P --> L["Siapkan daftarKebutuhanBahan, indeks = 0, dan jumlahBahanDapatDihitung = 0"]
-    L --> N{"Masih ada bahan yang belum diperiksa?"}
+    J1 -- "Ya" --> E4["Galat: Komposisi bahan belum tersedia"]
+    J1 -- "Tidak" --> J["Buat daftarKebutuhanBahan kosong dan indeks = 0"]
 
-    N -- "Tidak" --> Z{"jumlahBahanDapatDihitung = 0?"}
-    Z -- "Ya" --> W["Tampilkan pemberitahuan kebutuhan bahan belum dapat dihitung secara pasti"]
-    Z -- "Tidak" --> O["Tampilkan daftar kebutuhan bahan"]
-    W --> O
+    J --> K{"Masih ada bahan yang belum diperiksa?"}
+
+    K -- "Tidak" --> O["Tampilkan daftarKebutuhanBahan"]
     O --> X(["Selesai"])
 
-    N -- "Ya" --> B["Ambil bahan pada indeks yang sama"]
-    B --> T{"Indeks takaran dan satuan tersedia serta nilainya bukan NULL?"}
+    K -- "Ya" --> L["Ambil bahan = komposisiBahan[indeks]"]
+    L --> M{"takaranPerPorsi[indeks] dan satuanBahan[indeks] tersedia serta tidak NULL?"}
 
-    T -- "Ya" --> H["Hitung kebutuhanBahan = takaranPerPorsi x totalPorsi"]
-    H --> R["Tambahkan hasil ke daftar dan naikkan jumlahBahanDapatDihitung"]
-    R --> J["Naikkan indeks = indeks + 1"]
+    M -- "Ya" --> N["Hitung kebutuhanBahan = takaranPerPorsi[indeks] x totalPorsi"]
+    M -- "Tidak" --> P["Catat bahan dengan keterangan Takaran belum tersedia"]
 
-    T -- "Tidak" --> U["Catat bahan: Takaran belum tersedia"]
-    U --> J
-    J --> N
+    N --> Q["Tambahkan entri bahan ke daftarKebutuhanBahan"]
+    P --> Q
+    Q --> R["indeks = indeks + 1"]
+    R --> K
 
+    E --> X
     E1 --> X
     E2 --> X
     E3 --> X
     E4 --> X
-    E5 --> X
+
 ```
 
 **Pseudocode**
@@ -331,62 +327,64 @@ PROSES_HITUNG_BAHAN(idMenu, jumlahPorsi, porsiCadangan)
         KEMBALIKAN galat "Menu wajib dipilih"
     AKHIR JIKA
 
-    JIKA jumlahPorsi bukan bilangan bulat ATAU jumlahPorsi kurang dari 5 MAKA
+    JIKA jumlahPorsi bukan bilangan bulat ATAU jumlahPorsi < 5 MAKA
         KEMBALIKAN galat "Jumlah pesanan minimal 5 porsi"
     AKHIR JIKA
 
-    JIKA porsiCadangan bukan bilangan bulat ATAU porsiCadangan kurang dari 0 MAKA
+    JIKA porsiCadangan bukan bilangan bulat ATAU porsiCadangan < 0 MAKA
         KEMBALIKAN galat "Porsi cadangan harus berupa bilangan bulat minimal 0"
     AKHIR JIKA
 
-    menu ← CARI data MENU berdasarkan idMenu
+    Cari data MENU berdasarkan idMenu
 
     JIKA menu tidak ditemukan MAKA
         KEMBALIKAN galat "Menu tidak tersedia"
     AKHIR JIKA
 
+    totalPorsi = jumlahPorsi + porsiCadangan
+
     JIKA menu.komposisiBahan kosong MAKA
-        KEMBALIKAN galat "Komposisi bahan menu belum tersedia"
+        KEMBALIKAN galat "Komposisi bahan belum tersedia"
     AKHIR JIKA
 
-    totalPorsi ← jumlahPorsi + porsiCadangan
-    daftarKebutuhanBahan ← daftar kosong
-    indeks ← 0
-    jumlahBahanDapatDihitung ← 0
+    daftarKebutuhanBahan = daftar kosong
+    indeks = 0
 
-    SELAMA indeks kurang dari jumlah elemen menu.komposisiBahan
+    SELAMA indeks < jumlah elemen menu.komposisiBahan
 
-        bahan ← menu.komposisiBahan[indeks]
+        bahan = menu.komposisiBahan[indeks]
 
-        JIKA indeks < jumlah elemen menu.takaranPerPorsi DAN indeks < jumlah elemen menu.satuanBahan MAKA
+        JIKA indeks tersedia pada menu.takaranPerPorsi
+        DAN indeks tersedia pada menu.satuanBahan MAKA
 
-            JIKA menu.takaranPerPorsi[indeks] tidak NULL DAN menu.satuanBahan[indeks] tidak NULL MAKA
+            JIKA menu.takaranPerPorsi[indeks] tidak NULL
+            DAN menu.satuanBahan[indeks] tidak NULL MAKA
 
-                kebutuhanBahan ← menu.takaranPerPorsi[indeks] * totalPorsi
+                kebutuhanBahan = menu.takaranPerPorsi[indeks] * totalPorsi
 
-                Tambahkan bahan, kebutuhanBahan, dan menu.satuanBahan[indeks] ke daftarKebutuhanBahan
-
-                jumlahBahanDapatDihitung ← jumlahBahanDapatDihitung + 1
+                Tambahkan bahan, kebutuhanBahan,
+                dan menu.satuanBahan[indeks]
+                ke daftarKebutuhanBahan
 
             SELAIN ITU
 
-                Tambahkan bahan dan keterangan "Takaran belum tersedia" ke daftarKebutuhanBahan
+                Tambahkan bahan dan keterangan
+                "Takaran belum tersedia"
+                ke daftarKebutuhanBahan
 
             AKHIR JIKA
 
         SELAIN ITU
 
-            Tambahkan bahan dan keterangan "Takaran belum tersedia" ke daftarKebutuhanBahan
+            Tambahkan bahan dan keterangan
+            "Takaran belum tersedia"
+            ke daftarKebutuhanBahan
 
         AKHIR JIKA
 
-        indeks ← indeks + 1
+        indeks = indeks + 1
 
     SELESAI SELAMA
-
-    JIKA jumlahBahanDapatDihitung = 0 MAKA
-        Tampilkan pesan "Kebutuhan bahan belum dapat dihitung secara pasti"
-    AKHIR JIKA
 
     Tampilkan daftarKebutuhanBahan
 
@@ -400,20 +398,19 @@ SELESAI
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K7 | `idMenu kosong` | `Sistem menampilkan pesan menu wajib dipilih` | `Aturan validasi sistem` |
-| K8 | `idMenu tidak ditemukan dalam MENU` | `Sistem menampilkan pesan menu tidak tersedia` | `Data model MENU` |
-| K9 | `jumlahPorsi kurang dari 5` | `Sistem menolak perhitungan dan menampilkan pesan minimal 5 porsi` | `Data wawancara: minimum pesanan 5 porsi` |
-| K10 | `porsiCadangan negatif atau bukan bilangan bulat` | `Sistem menolak input dan meminta bilangan bulat minimal 0` | `Aturan validasi sistem` |
-| K11 | `Takaran salah satu bahan belum tersedia` | `Sistem menampilkan nama bahan dan pemberitahuan takaran belum tersedia tanpa mengarang jumlah kebutuhan` | `Data wawancara: pemilik katering tidak memberikan takaran resep lengkap` |
-| K12 | `Semua takaran bahan belum tersedia` | `Sistem memberi tahu bahwa kebutuhan bahan belum dapat dihitung secara pasti` | `Data wawancara: pemilik katering tidak memberikan takaran resep lengkap` |
-| K13 | `Input valid dan terdapat bahan dengan takaran tersedia` | `Sistem menghitung kebutuhan bahan yang takarannya tersedia dan memberi tanda pada bahan yang belum memiliki takaran` | `Aturan proses sistem` |
-| K14 | `jumlahPorsi = 5 dan porsiCadangan = 0` | `Sistem menerima input karena jumlah pesanan tepat pada batas minimum dan porsi cadangan boleh 0` | `Data wawancara dan aturan validasi sistem` |
+| K6 | `idMenu tidak ditemukan dalam MENU` | `Sistem menampilkan pesan "Menu tidak tersedia"` | `Model data MENU` |
+| K7 | `jumlahPorsi kurang dari 5` | `Sistem menolak perhitungan dan menampilkan pesan minimal 5 porsi` | `Data wawancara` |
+| K8 | `porsiCadangan negatif atau bukan bilangan bulat` | `Sistem menolak input dan meminta bilangan bulat minimal 0` | `Aturan validasi sistem` |
+| K9 | `Takaran salah satu bahan belum tersedia` | `Sistem menampilkan nama bahan dan pemberitahuan takaran belum tersedia tanpa mengarang jumlah kebutuhan` | `Data wawancara: takaran resep lengkap tidak diberikan` |
+| K10 | `Semua takaran bahan belum tersedia` | `Sistem menampilkan seluruh nama bahan dengan keterangan "Takaran belum tersedia" dan memberi tahu bahwa kebutuhan bahan belum dapat dihitung secara pasti` |  `Data wawancara` |
+| K11 | `Input valid dan terdapat bahan dengan takaran tersedia` | `Sistem menghitung kebutuhan bahan yang takarannya tersedia dan memberi tanda pada bahan yang belum memiliki takaran` | `Aturan proses sistem` |
+| K12 | `jumlahPorsi = 5 dan porsiCadangan = 0` | `Sistem menerima input karena jumlah pesanan tepat pada batas minimum dan porsi cadangan boleh 0` | `Data wawancara dan aturan validasi sistem` |
 
 Uji tangan (FW2 — Kalkulator Bahan Baku)
 Di dokumen 03, kamu sudah memberikan contoh nilai:
 
-| Atribut | Nilai | 
-|---|---|---|---|
+| Atribut | Nilai |
+|---|---|
 | idMenu | `MENU001` |
 | namaMenu | `Ayam goreng` |
 | komposisiBahan | `["beras"]` |
@@ -422,34 +419,46 @@ Di dokumen 03, kamu sudah memberikan contoh nilai:
 | jumlahPorsi | `20` |
 | porsiCadangan | `0` |
 
-Catatan: nilai 0,2 liter merupakan perkiraan berdasarkan keterangan pemilik katering, yaitu sekitar 4 liter beras untuk 20 porsi. Nilai tersebut bukan standar resep resmi.
+Perhitungan:
+
+\[
+totalPorsi = 20 + 0 = 20
+\]
+
+\[
+kebutuhanBeras = 0{,}2 \times 20 = 4 \text{ Liter}
+\]
 
 Tabel proses uji tangan
 
-| Langkah | Proses | Hasil |
+| Langkah | Proses | Nilai/perhitungan | Hasil |
 |---|---|---|---|
-| 1 | `Periksa idMenu` | `AMENU001 terisi` |
-| 2 | `Periksa jumlahPorsi` | `20, bilangan bulat dan minimal 5` |
-| 3 | `Periksa porsiCadangan` | `0, bilangan bulat dan minimal 0` |
-| 4 | `	Cari idMenu dalam MENU` | `MENU001 ditemukan` |
-| 5 | `Hitung totalPorsi = jumlahPorsi + porsiCadangan` | `20 + 0 = 20` |
-| 6 | `Buat daftarKebutuhanBahan kosong dan indeks = 0` | `Daftar kosong, indeks 0` |
-| 7 | `Ambil komposisiBahan[0]` | `beras` |
-| 8 | `Periksa ketersediaan takaranPerPorsi[0] dan satuanBahan[0]` | `Keduanya tersedia dan bukan NULL` |
-| 9 | `Hitung kebutuhanBahan = 0.2 × 20` | `4` |
-| 10 | `Tambahkan hasil ke daftarKebutuhanBahan` | `beras, 4 Liter` |
-| 11 | `Tambahkan indeks = indeks + 1` | `Indeks menjadi 1` |
-| 12 | `Periksa apakah masih ada bahan` | `Tidak, karena hanya ada satu bahan` |
-| 13 | `Buat daftarKebutuhanBahan kosong dan indeks = 0` | `Daftar kosong, indeks 0` | `Beras: 4 Liter` |
+| 1 | `Validasi idMenu` | `MENU001` | `Menu ditemukan` |
+| 2 | `Validasi jumlahPorsi` | `20 >= 5` | `Valid` |
+| 3 | `Validasi porsiCadangan` | `0 >= 0` | `Valid` |
+| 4 | `Hitung totalPorsi` | `20 + 0` | `20 porsi` | 
+| 5 | `Ambil data bahan` | `komposisiBahan[0]` | `Beras` |
+| 6 | `Periksa ketersediaan indeks takaran dan satuan` | `Indeks 0 tersedia` | `Valid` |
+| 7 | `Periksa nilai takaran dan satuan` | `0,2 dan Liter` | `Takaran tersedia` |
+| 8 | `Hitung kebutuhan bahan` | `0,2 × 20` | `4 liter` |
+| 9 | `Tambahkan hasil ke daftar` | `Beras, 4, Liter` | `Hasil tersimpan` |
+| 10 | `Perbarui indeks` | `0 + 1` | `Indeks = 1` | 
+| 11 | `Periksa apakah masih ada bahan` | `1 < 1` | `Tidak` |
+| 12 | `Tampilkan daftar kebutuhan bahan` | `Beras = 4 Liter` | `Daftar ditampilkan` |
 
 Output:
 
 Daftar Kebutuhan Bahan Baku
 
-Nama bahan : Beras
-Kebutuhan  : 4 Liter
+Nama menu: Ayam goreng
+Total porsi: 20
+
+Daftar kebutuhan bahan:
+1. Beras: 4 Liter
 
 Catatan:
 Hasil merupakan perkiraan berdasarkan data wawancara.
 Bahan lain yang belum memiliki takaran akan ditampilkan
 dengan keterangan "Takaran belum tersedia".
+
+Angka 0,2 liter tidak boleh dianggap sebagai standar resep resmi. Takaran telur, minyak, sayuran, atau bahan lain yang belum diberikan pemilik katering tetap ditandai belum tersedia.
