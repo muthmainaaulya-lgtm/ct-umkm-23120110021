@@ -62,9 +62,9 @@ Salin Fitur Wajib dari bank kasus **apa adanya**: setiap butir yang dipisah koma
 
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
-- [ ] **FW1** `Form pesanan` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** `Kalkulator bahan baku dari jumlah porsi & menu` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **Bonus** `Daftar belanja gabungan otomatis dari beberapa pesanan sekaligus` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW1** `Form pesanan` · Status: `Sedang dikerjakan` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW2** `Kalkulator bahan baku dari jumlah porsi & menu` · Status: `Sedang dikerjakan` · Kasus uji: `(diisi PAS−2)`
+- [ ] **Bonus** `Daftar belanja gabungan otomatis dari beberapa pesanan sekaligus` · Status: `Sedang dikerjakan` · Kasus uji: `(diisi PAS−2)`
 
 Jumlah baris FW mengikuti jumlah butir di bank kasus; tambah atau hapus baris kalau jumlahnya bukan tiga. Tantangan Bonus opsional: menambah nilai PAS sampai 10 poin, dengan nilai akhir PAS maksimal 100. Bonus hanya dihitung kalau semua FW berjalan di link live. Centang kotak `[x]` hanya kalau status sudah **Teruji**, lalu ganti `(diisi PAS−2)` dengan kode kasus ujinya, misalnya `U01, U04`.
 
@@ -196,12 +196,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | `ChatGPT` |
+| Saya pakai untuk | `Membantu memahami instruksi tugas, menyusun dan memeriksa dokumen PTS, merancang flowchart dan pseudocode FW1 dan FW2, memeriksa kesesuaian algoritma dengan data lapangan` |
+| Tidak saya pakai untuk | `Mengarang jawaban narasumber, membuat data wawancara palsu, atau mengarang takaran bahan baku yang tidak diberikan narasumber.` |
+| Jumlah entri journal / kesalahan AI ditemukan | `5 entri PTS / 3 kesalahan` |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: ` Saya menggunakan AI sebagai alat bantu dalam memahami materi dan menyusun rancangan proyek. Saya tetap memeriksa dan menyesuaikan hasilnya dengan data wawancara serta memahami alur kerja proyek agar dapat menjelaskan isi repository dan algoritma yang saya buat tanpa bantuan AI.`
 
 ## 12. Privasi
 
