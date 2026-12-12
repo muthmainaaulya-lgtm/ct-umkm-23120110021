@@ -146,7 +146,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `5` | `J01, J02, J03, J04, J05, ` | `Evaluation, Abstraction, Algorithm Design` |
+| PTS | `5` | `J01, J04, J05` | `Evaluation, Abstraction, Algorithm Design` |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 
 ### Fase PTS
@@ -155,7 +155,7 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 #### J01 · `Memastikan kesesuaian nomor kasus UMKM`
 
-**Tanggal:** `23 November–1 Desember 2026`, minggu `<PTS−1>`
+**Tanggal:** `23 November–1 Desember 2026`, minggu `PTS−4`
 
 **Tujuan:** `Memastikan nomor kasus UMKM yang digunakan sudah sesuai dengan ketentuan tugas dan README proyek sebelum melanjutkan pengerjaan dokumen.`
 
@@ -173,7 +173,7 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 #### J02 · `Memeriksa kesesuaian data wawancara dan takaran bahan baku`
 
-**Tanggal:** `1–2 Desember 2026`, minggu `<PTS−1>`
+**Tanggal:** `1–2 Desember 2026`, minggu `PTS−4`
 
 **Tujuan:** `Memastikan rancangan fitur kalkulator bahan baku pada docs/03-pattern-abstraction.md dan docs/04-algorithm.md sesuai dengan informasi yang benar-benar diberikan narasumber.`
 
@@ -187,11 +187,11 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 **Koreksi & alasan:** `Saya memeriksa kembali hasil wawancara N1 pada docs/01-data-lapangan.md, bagian 5.3 Narasumber N1, pertanyaan nomor 5. Pemilik katering menyampaikan bahwa kebutuhan beras untuk 20 porsi biasanya sekitar 4 liter dan masih tersisa sedikit. Berdasarkan informasi tersebut, saya menghitung 4 ÷ 20 = 0,2 liter beras per porsi. Angka tersebut merupakan hasil perhitungan dari keterangan narasumber, bukan takaran resep baku. Untuk bahan lain yang takarannya belum diketahui, saya menggunakan NULL dan sistem menampilkan keterangan "takaran belum tersedia". Rancangan tersebut digunakan dalam docs/03-pattern-abstraction.md dan docs/04-algorithm.md.`
 
-**Pilar CT:** `Evaluation, Abstraction`
+**Pilar CT:** `Evaluation`
 
 #### J03 · `Memeriksa abstraksi data MENU dan PESANAN`
 
-**Tanggal:** `2 Desember 2026`, minggu `<PTS−1>`
+**Tanggal:** `2 Desember 2026`, minggu `PTS−2`
 
 **Tujuan:** `Memeriksa apakah atribut dan entitas dalam docs/03-pattern-abstraction.md sudah sesuai dengan kebutuhan aplikasi kalkulator bahan baku katering nasi kotak.`
 
@@ -209,7 +209,7 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 #### J04 · `Memeriksa algoritma fitur wajib pertama (FW1)`
 
-**Tanggal:** `2 Desember 2026`, minggu `<PTS−1>`
+**Tanggal:** `2 Desember 2026`, minggu `PTS−1`
 
 **Tujuan:** `Memeriksa flowchart, pseudocode, dan tabel pengujian algoritma FW1 pada docs/04-algorithm.md, khususnya proses validasi form pesanan.`
 
@@ -221,15 +221,24 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 **Penilaian saya:** `Kurang, karena AI belum menjelaskan aturan validasi porsiCadangan secara lengkap, khususnya batas nilai minimum dan ketentuan bahwa input harus berupa bilangan bulat.`
 
-**Koreksi & alasan:** ` Saya memperbaiki aturan validasi porsiCadangan dengan menetapkan bahwa nilainya harus berupa bilangan bulat minimal 0. Artinya, nilai negatif dan nilai desimal harus ditolak oleh sistem, sedangkan nilai 0 dan bilangan bulat positif dapat diterima. Untuk membuktikan aturan tersebut, saya memeriksa kasus uji dengan nilai -1, 1.5, 0, dan 2. Hasil yang diharapkan adalah nilai -1 dan 1.5 ditolak, sedangkan nilai 0 dan 2 diterima. Pesan penolakan yang digunakan adalah "Porsi cadangan harus berupa bilangan bulat minimal 0". Koreksi ini diterapkan pada tabel pengujian algoritma FW1 di docs/04-algorithm.md.`
+**Koreksi & alasan:** `Saya memperbaiki aturan validasi porsiCadangan dengan menetapkan bahwa nilainya harus berupa bilangan bulat minimal 0. Artinya, nilai negatif dan nilai desimal harus ditolak oleh sistem, sedangkan nilai 0 dan bilangan bulat positif dapat diterima. Untuk membuktikan aturan tersebut, saya memeriksa kasus uji dengan nilai -1, 1.5, 0, dan 2. Hasil yang diharapkan adalah nilai -1 dan 1.5 ditolak, sedangkan nilai 0 dan 2 diterima. Pesan penolakan yang digunakan adalah "Porsi cadangan harus berupa bilangan bulat minimal 0". Koreksi ini diterapkan pada tabel pengujian algoritma FW1 di docs/04-algorithm.md.`
 
-**Pilar CT:** `Algorithm Design, Evaluation`
+| No. | Input `porsiCadangan` | Hasil yang diharapkan | Keterangan |
+|---|---:|---|---|
+| 1 | -1 | Ditolak | Nilai negatif |
+| 2 | 1.5 | Ditolak | Bukan bilangan bulat |
+| 3 | 0 | Diterima | Nilai minimum |
+| 4 | 2 | Diterima | Bilangan bulat positif |
+
+Pesan penolakan yang digunakan adalah "Porsi cadangan harus berupa bilangan bulat minimal 0". Hasil pemeriksaan tersebut digunakan untuk memperbaiki tabel pengujian algoritma FW1 di docs/04-algorithm.md.
+
+**Pilar CT:** `Evaluation`
 
 #### J05 · `Memeriksa algoritma fitur wajib kedua (FW2)`
 
-**Tanggal:** `2 Desember 2026`, minggu `<PTS−1>`
+**Tanggal:** `2 Desember 2026`, minggu `PTS−1`
 
-**Tujuan:** ` Memastikan flowchart dan pseudocode FW2 pada docs/04-algorithm.md sudah menggambarkan proses perhitungan kebutuhan bahan baku berdasarkan jumlah porsi, porsi cadangan, dan ketersediaan takaran bahan.`
+**Tujuan:** `Memastikan flowchart dan pseudocode FW2 pada docs/04-algorithm.md sudah menggambarkan proses perhitungan kebutuhan bahan baku berdasarkan jumlah porsi, porsi cadangan, dan ketersediaan takaran bahan.`
 
 **Prompt:**
 
@@ -241,7 +250,12 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 **Koreksi & alasan:** `Saya memperbaiki algoritma FW2 dengan menambahkan pemeriksaan nilai takaranPerPorsi sebelum melakukan perhitungan. Rumus totalPorsi = jumlahPorsi + porsiCadangan digunakan untuk mendapatkan jumlah porsi yang harus disiapkan. Jika takaranPerPorsi tersedia, sistem menghitung kebutuhan bahan menggunakan rumus kebutuhanBahan = totalPorsi × takaranPerPorsi. Sebaliknya, jika takaranPerPorsi bernilai NULL, sistem tidak melakukan perkalian dan menampilkan keterangan "takaran belum tersedia". Saya melakukan uji tangan menggunakan menu Ayam Goreng dengan jumlah pesanan 20 porsi, porsi cadangan 0, dan takaran beras 0,2 liter per porsi. Hasil perhitungan beras adalah 20 × 0,2 = 4 liter. Untuk bahan yang takarannya belum diketahui, sistem menampilkan "takaran belum tersedia". Koreksi ini diterapkan pada flowchart dan pseudocode FW2 di docs/04-algorithm.md.`
 
-**Pilar CT:** `Algorithm Design, Evaluation`
+- Jumlah pesanan: 20 porsi.
+- Porsi cadangan: 0.
+- Takaran beras: 0,2 liter.
+- Hasil: 4 liter.
+
+**Pilar CT:** `Algorithm Design`
 
 ### Fase PAS
 
