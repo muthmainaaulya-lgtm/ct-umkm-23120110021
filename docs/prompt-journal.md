@@ -146,30 +146,102 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
+| PTS | `5` | `J01, J02, J03, J04, J05, ` | `Evaluation, Abstraction, Algorithm Design` |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 
 ### Fase PTS
 
 Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
 
-#### J01 · `<isi: judul singkat>`
+#### J01 · `Memastikan kesesuaian nomor kasus UMKM`
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
+**Tanggal:** `23 November–1 Desember 2026`, minggu `<PTS−1>`
 
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** `Memastikan nomor kasus UMKM yang digunakan sudah sesuai dengan ketentuan tugas dan README proyek sebelum melanjutkan pengerjaan dokumen.`
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: `ChatGPT`) `Saya sedang mengerjakan tugas PTS Computational Thinking untuk proyek UMKM. Tolong periksa kesesuaian nomor kasus yang saya gunakan berdasarkan informasi tugas dan README. Proyek saya membahas Katering Rumahan (Nasi Kotak): Kalkulator Bahan Baku Pesanan. Bantu pastikan kasus yang benar dan jelaskan alasan pemilihannya.`
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+**Ringkasan jawaban AI:** `AI membantu mengidentifikasi kasus UMKM dan menjelaskan karakteristik permasalahan serta fitur yang perlu dibuat. Namun, informasi nomor kasus perlu dicocokkan kembali dengan dokumen README agar tidak terjadi kesalahan dalam menentukan kasus proyek.`
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Penilaian saya:** `Salah, karena AI sempat menyebutkan nomor kasus yang tidak sesuai dengan kasus yang sebenarnya saya kerjakan.`
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Koreksi & alasan:** `AI sebelumnya menyebutkan nomor kasus 6, sedangkan setelah saya memeriksa kembali README.md bagian 2 (Kasus) dan mencocokkannya dengan bank studi kasus pada panduan tugas, nomor kasus yang benar adalah 4, yaitu Katering Rumahan (Nasi Kotak): Kalkulator Bahan Baku Pesanan. Saya kemudian mengoreksi identitas kasus menjadi nomor 4 dan menggunakan kasus tersebut sebagai acuan dalam penyusunan dokumen proyek, termasuk README.md dan dokumen perancangan lainnya. Koreksi ini diterapkan pada README.md dan digunakan sebagai dasar pengerjaan dokumen PTS.`
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+**Pilar CT:** `Evaluation`
+
+#### J02 · `Memeriksa kesesuaian data wawancara dan takaran bahan baku`
+
+**Tanggal:** `1–2 Desember 2026`, minggu `<PTS−1>`
+
+**Tujuan:** `Memastikan rancangan fitur kalkulator bahan baku pada docs/03-pattern-abstraction.md dan docs/04-algorithm.md sesuai dengan informasi yang benar-benar diberikan narasumber.`
+
+**Prompt:**
+
+> (tool AI: `ChatGPT`) `Tolong periksa rancangan proyek kalkulator bahan baku katering nasi kotak berdasarkan hasil wawancara narasumber. Pemilik katering tidak bersedia memberikan takaran resep atau jumlah bahan per porsi. Informasi yang tersedia hanya beras sekitar 4 liter untuk 20 porsi. Apakah saya boleh menggunakan 0,2 liter beras per porsi dan bagaimana menangani takaran bahan lain yang belum diketahui? Jangan membuat angka perkiraan yang tidak berasal dari wawancara.`
+
+**Ringkasan jawaban AI:** `AI membantu menyusun rancangan perhitungan kebutuhan bahan baku berdasarkan jumlah porsi dan menu. Namun, rancangan tersebut harus diperiksa agar tidak menggunakan takaran bahan yang belum pernah diberikan oleh narasumber.`
+
+**Penilaian saya:** `Benar, karena jawaban AI sudah sesuai dengan informasi hasil wawancara dan tidak menggunakan angka takaran bahan baku yang tidak diketahui.`
+
+**Koreksi & alasan:** `Saya memeriksa kembali hasil wawancara N1 pada docs/01-data-lapangan.md, bagian 5.3 Narasumber N1, pertanyaan nomor 5. Pemilik katering menyampaikan bahwa kebutuhan beras untuk 20 porsi biasanya sekitar 4 liter dan masih tersisa sedikit. Berdasarkan informasi tersebut, saya menghitung 4 ÷ 20 = 0,2 liter beras per porsi. Angka tersebut merupakan hasil perhitungan dari keterangan narasumber, bukan takaran resep baku. Untuk bahan lain yang takarannya belum diketahui, saya menggunakan NULL dan sistem menampilkan keterangan "takaran belum tersedia". Rancangan tersebut digunakan dalam docs/03-pattern-abstraction.md dan docs/04-algorithm.md.`
+
+**Pilar CT:** `Evaluation, Abstraction`
+
+#### J03 · `Memeriksa abstraksi data MENU dan PESANAN`
+
+**Tanggal:** `2 Desember 2026`, minggu `<PTS−1>`
+
+**Tujuan:** `Memeriksa apakah atribut dan entitas dalam docs/03-pattern-abstraction.md sudah sesuai dengan kebutuhan aplikasi kalkulator bahan baku katering nasi kotak.`
+
+**Prompt:**
+
+> (tool AI: `ChatGPT`) `Tolong periksa dokumen pattern abstraction proyek katering nasi kotak saya. Saya menggunakan entitas MENU dan PESANAN. Periksa apakah atribut yang digunakan sudah sesuai dengan kebutuhan aplikasi kalkulator bahan baku. Pastikan atribut takaran bahan yang belum diketahui tidak diisi dengan angka asumsi.`
+
+**Ringkasan jawaban AI:** `AI membantu memeriksa pola permasalahan dari hasil wawancara dan menyusun model data yang terdiri dari entitas MENU dan PESANAN. Model tersebut digunakan untuk menentukan informasi yang diperlukan dalam sistem.`
+
+**Penilaian saya:** `Benar, karena model data yang disarankan sudah sesuai dengan kebutuhan aplikasi dan informasi hasil pengumpulan data.`
+
+**Koreksi & alasan:** `Saya memeriksa kembali atribut pada model data dan memastikan setiap entitas memiliki fungsi yang sesuai dengan kebutuhan sistem. Entitas MENU memiliki atribut idMenu, namaMenu, komposisiBahan, takaranPerPorsi, dan satuanBahan. Entitas PESANAN memiliki atribut idPesanan, namaPelanggan, tanggalAntar, jumlahPorsi, porsiCadangan, dan idMenu sebagai foreign key. Atribut takaranPerPorsi dapat bernilai NULL apabila informasi takarannya belum tersedia berdasarkan hasil wawancara. Model data tersebut digunakan dalam docs/03-pattern-abstraction.md.`
+
+**Pilar CT:** `Abstraction`
+
+#### J04 · `Memeriksa algoritma fitur wajib pertama (FW1)`
+
+**Tanggal:** `2 Desember 2026`, minggu `<PTS−1>`
+
+**Tujuan:** `Memeriksa flowchart, pseudocode, dan tabel pengujian algoritma FW1 pada docs/04-algorithm.md, khususnya proses validasi form pesanan.`
+
+**Prompt:**
+
+> (tool AI: `ChatGPT`) `Tolong periksa flowchart dan pseudocode FW1 pada proyek katering nasi kotak saya. FW1 merupakan fitur form pesanan. Periksa urutan algoritma, validasi input, jumlah porsi minimal 5, porsi cadangan berupa bilangan bulat minimal 0, tanggal antar wajib diisi, dan ID pesanan harus unik. Berikan koreksi apabila ada langkah yang belum tepat.`
+
+**Ringkasan jawaban AI:** `AI membantu memeriksa urutan langkah algoritma FW1, mulai dari menerima input pesanan, memeriksa kelengkapan data, melakukan validasi, hingga menyimpan pesanan. AI juga membantu mengidentifikasi kondisi input yang perlu ditolak.`
+
+**Penilaian saya:** `Kurang, karena AI belum menjelaskan aturan validasi porsiCadangan secara lengkap, khususnya batas nilai minimum dan ketentuan bahwa input harus berupa bilangan bulat.`
+
+**Koreksi & alasan:** ` Saya memperbaiki aturan validasi porsiCadangan dengan menetapkan bahwa nilainya harus berupa bilangan bulat minimal 0. Artinya, nilai negatif dan nilai desimal harus ditolak oleh sistem, sedangkan nilai 0 dan bilangan bulat positif dapat diterima. Untuk membuktikan aturan tersebut, saya memeriksa kasus uji dengan nilai -1, 1.5, 0, dan 2. Hasil yang diharapkan adalah nilai -1 dan 1.5 ditolak, sedangkan nilai 0 dan 2 diterima. Pesan penolakan yang digunakan adalah "Porsi cadangan harus berupa bilangan bulat minimal 0". Koreksi ini diterapkan pada tabel pengujian algoritma FW1 di docs/04-algorithm.md.`
+
+**Pilar CT:** `Algorithm Design, Evaluation`
+
+#### J05 · `Memeriksa algoritma fitur wajib kedua (FW2)`
+
+**Tanggal:** `2 Desember 2026`, minggu `<PTS−1>`
+
+**Tujuan:** ` Memastikan flowchart dan pseudocode FW2 pada docs/04-algorithm.md sudah menggambarkan proses perhitungan kebutuhan bahan baku berdasarkan jumlah porsi, porsi cadangan, dan ketersediaan takaran bahan.`
+
+**Prompt:**
+
+> (tool AI: `ChatGPT`) `Tolong periksa flowchart dan pseudocode FW2 pada proyek katering nasi kotak saya. FW2 merupakan fitur kalkulator kebutuhan bahan baku. Perhitungan menggunakan totalPorsi = jumlahPorsi + porsiCadangan. Takaran beras adalah 0,2 liter per porsi berdasarkan hasil wawancara, sedangkan takaran bahan lain yang tidak diketahui menggunakan NULL. Pastikan algoritma tidak menghasilkan perhitungan dari takaran yang belum tersedia dan berikan contoh uji tangan.`
+
+**Ringkasan jawaban AI:** `AI membantu menyusun langkah perhitungan bahan baku dengan menggunakan total porsi yang terdiri dari jumlah porsi pesanan dan porsi cadangan. AI juga membantu menjelaskan penggunaan data komposisi bahan, takaran per porsi, dan satuan bahan.`
+
+**Penilaian saya:** `Kurang, karena AI belum memperjelas bahwa ketersediaan takaran bahan harus diperiksa terlebih dahulu sebelum sistem melakukan perhitungan kebutuhan bahan baku.`
+
+**Koreksi & alasan:** `Saya memperbaiki algoritma FW2 dengan menambahkan pemeriksaan nilai takaranPerPorsi sebelum melakukan perhitungan. Rumus totalPorsi = jumlahPorsi + porsiCadangan digunakan untuk mendapatkan jumlah porsi yang harus disiapkan. Jika takaranPerPorsi tersedia, sistem menghitung kebutuhan bahan menggunakan rumus kebutuhanBahan = totalPorsi × takaranPerPorsi. Sebaliknya, jika takaranPerPorsi bernilai NULL, sistem tidak melakukan perkalian dan menampilkan keterangan "takaran belum tersedia". Saya melakukan uji tangan menggunakan menu Ayam Goreng dengan jumlah pesanan 20 porsi, porsi cadangan 0, dan takaran beras 0,2 liter per porsi. Hasil perhitungan beras adalah 20 × 0,2 = 4 liter. Untuk bahan yang takarannya belum diketahui, sistem menampilkan "takaran belum tersedia". Koreksi ini diterapkan pada flowchart dan pseudocode FW2 di docs/04-algorithm.md.`
+
+**Pilar CT:** `Algorithm Design, Evaluation`
 
 ### Fase PAS
 
